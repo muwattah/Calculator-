@@ -1,11 +1,28 @@
 <!doctype html><html lang="nl-BE"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Koelcalculator</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff4f2;color:#132f30;font:16px/1.5 "Inter",system-ui,sans-serif}main{max-width:820px;margin:auto;padding:32px 18px 60px}h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.06em;margin:0 0 16px}nav{display:flex;gap:6px;margin-bottom:20px}button{font:inherit;cursor:pointer;background:white;color:#163d3c;border:1px solid #99aeaa;border-radius:8px;padding:10px 16px}button[aria-pressed=true],button.save{background:#154c46;color:white}section{background:white;border:1px solid #c8d6d2;padding:clamp(18px,4vw,36px);border-radius:16px}h2{font-size:26px;margin:0 0 14px;letter-spacing:-.04em}label{display:block;font-weight:650;margin:12px 0}input,select{display:block;width:100%;margin-top:5px;border:1px solid #91aaa4;background:white;color:#132f30;border-radius:7px;padding:11px;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:0 18px}.result{padding:18px 20px;margin-top:18px;border-left:5px solid #258c75;background:#e8f5ee;border-radius:5px;white-space:pre-line}.result strong{display:block;font-size:26px}.note,small,summary{color:#405e59}p{margin:10px 0}a{color:#116752}details{margin-top:18px}summary{cursor:pointer} [hidden]{display:none!important}
-aside{border:1px solid #c8d6d2;border-radius:9px;padding:12px 16px;margin:12px 0}aside h3{margin:0 0 6px;font-size:17px}aside a{font-weight:650}aside p{margin:5px 0}</style><main><h1>Koelcalculator</h1><nav aria-label="Berekening"><button id="coolTab" aria-pressed="true">Koelmiddel</button><button id="elecTab" aria-pressed="false">Elektriciteit</button></nav>
-<section id="cool"><h2>Koelmiddel en leidinglengte</h2><div class="grid"><label>Merk<select id="brand"><option>Daikin</option><option>LG</option><option>Nuova</option><option>Mitsubishi Electric</option><option>Eigen toestellen</option></select></label><label>Buitenunit<select id="unit"></select></label></div><aside id="indoor" aria-live="polite"></aside>
+aside{border:1px solid #c8d6d2;border-radius:9px;padding:12px 16px;margin:12px 0}aside h3{margin:0 0 6px;font-size:17px}aside a{font-weight:650}aside p{margin:5px 0}main{max-width:620px}section{padding:clamp(16px,4vw,28px)}aside{border:0;border-bottom:1px solid #dce5e1;border-radius:0;padding:16px 0;margin:0}summary{font-weight:650;padding:5px 0}.result:has(span:empty) span{display:none}</style><main><h1>Koelcalculator</h1><nav aria-label="Berekening"><button id="coolTab" aria-pressed="true">Koelmiddel</button><button id="elecTab" aria-pressed="false">Elektriciteit</button></nav>
+<section id="cool" aria-label="Koelmiddel">
+<label>Buitenunit<select id="unit"></select></label>
 <div id="custom" hidden><p>Neem de waarden over uit het typeplaatje en de installatiehandleiding. Geschikt voor single-splits met één vast aantal gram per extra meter.</p><label>Merk en volledig modelnummer<input id="nameplate" placeholder="Bijv. Nuova + modelnummer"></label><div id="fields" class="grid"></div><button class="save" id="save">Toestel bewaren</button><p role="status" id="status"></p></div>
-<p class="note" id="spec"></p><div class="grid"><label>Berekenen vanuit<select id="direction"><option>Leidinglengte (m)</option><option>Totale vulling (kg)</option><option>Extra vulling (kg)</option></select></label><label id="amountBox"><span id="amountLabel">Leidinglengte enkele reis (m)</span><input id="amount" inputmode="decimal" value="15"></label></div><div id="runs" class="grid" hidden></div><div class="result" aria-live="polite"><strong id="answer"></strong><span id="explain"></span></div><p class="note">Gebruik de lengte van de vloeistofleiding, één richting. De uitkomst geldt voor een correct gevuld, lekdicht systeem. Controleer het model, het hoogteverschil en de installatievoorwaarden in de handleiding.</p><a id="source" target="_blank" rel="noopener">Technische documentatie</a></section>
-<section id="electric" hidden><h2>Stroom, spanning en vermogen</h2><div class="grid"><label>Bereken<select id="target"><option>Stroom (A)</option><option>Vermogen (W)</option><option>Spanning (V)</option></select></label><label>Aansluiting<select id="phase"><option>Eenfasig</option><option>Driefasig, gelijkmatig belast</option></select></label><label id="pLabel">Opgenomen elektrisch vermogen (W)<input id="pwr" inputmode="decimal" value="2200"></label><label id="vLabel"><span id="voltsLabel">Spanning (V)</span><input id="volts" inputmode="decimal" value="230"></label><label id="iLabel">Stroom per fase (A)<input id="amps" inputmode="decimal" value="9"></label><label>Arbeidsfactor (PF)<input id="pf" inputmode="decimal" value="1"></label></div><div class="result" aria-live="polite"><strong id="eres"></strong><span id="formula"></span></div><p class="note">Gebruik het elektrisch opgenomen vermogen van het toestel. Het koelvermogen in kW is een andere waarde. PF = 1 is de voorbeeldinstelling. Gebruik voor een werkelijk toestel de opgegeven arbeidsfactor. Raadpleeg de installatievoorschriften voor kabel en beveiliging.</p></section></main>
+<label id="amountBox"><span id="amountLabel"></span><input id="amount" inputmode="decimal" placeholder="Bijv. 15"></label>
+<div id="runs" class="grid" hidden></div>
+<div class="result" aria-live="polite"><strong id="answer"></strong><span id="explain"></span></div>
+<aside id="indoor" aria-live="polite"></aside>
+<details><summary>Meer opties en toestelgegevens</summary>
+<label id="directionBox">Berekenen vanuit<select id="direction"><option>Leidinglengte (m)</option><option>Totale vulling (kg)</option><option>Extra vulling (kg)</option></select></label>
+<p id="spec"></p><p class="note">De berekening geldt voor een lekdicht systeem met de voorgeschreven fabrieksvulling. Controleer ook het toegelaten hoogteverschil in de handleiding.</p>
+<a id="source" target="_blank" rel="noopener">Technische documentatie</a></details></section>
+<section id="electric" hidden aria-label="Elektriciteit">
+<label>Bereken<select id="target"><option>Hoeveel ampère?</option><option>Hoeveel watt?</option><option>Hoeveel volt?</option></select></label>
+<div class="grid"><label id="pLabel">Elektrisch vermogen (watt)<input id="pwr" inputmode="decimal" value="2200"></label>
+<label id="vLabel"><span id="voltsLabel"></span><input id="volts" inputmode="decimal" value="230"></label>
+<label id="iLabel">Stroom per fase (ampère)<input id="amps" inputmode="decimal" value="9"></label></div>
+<div class="result" aria-live="polite"><strong id="eres"></strong><span id="settings"></span></div>
+<details><summary>Aansluiting en arbeidsfactor</summary>
+<label>Aansluiting<select id="phase"><option>Eenfasig</option><option>Driefasig, gelijkmatig belast</option></select></label>
+<label>Arbeidsfactor (PF)<input id="pf" inputmode="decimal" value="1"></label>
+<p id="formula"></p><p class="note">Gebruik het opgenomen elektrisch vermogen en de arbeidsfactor van het toestel. Raadpleeg de installatievoorschriften voor kabel en beveiliging.</p></details></section></main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
@@ -85,10 +102,17 @@ for(const [id,title] of Object.entries(keys)){const l=document.createElement('la
 function valid(m){return Object.keys(keys).every(k=>Number.isFinite(m[k]))&&m.kg>0&&m.rate>0&&m.min>=0&&m.max>0&&m.min<=m.base&&m.base<=m.max&&m.step>=0}
 let saved=[];try{saved=JSON.parse(localStorage.getItem('koel-profielen-v1')||'[]').filter(m=>typeof m.name==='string'&&valid(m)).map(m=>({...m,source:null}));models.push(...saved)}catch{}
 function options(){
-  const brand=el('brand').value;
-  const choices=models.flatMap((m,i)=>(m.brand||'Eigen toestellen')===brand?[new Option(m.name,i)]:[]);
-  if(brand==='Eigen toestellen')choices.push(new Option('Eigen toestel toevoegen','custom'));
-  el('unit').replaceChildren(...choices);
+  const groups = new Map();
+  models.forEach((model, index) => {
+    const brand = model.brand || 'Eigen toestellen';
+    if (!groups.has(brand)) {
+      const group = document.createElement('optgroup');
+      group.label = brand;
+      groups.set(brand, group);
+    }
+    groups.get(brand).append(new Option(model.name, index));
+  });
+  el('unit').replaceChildren(...groups.values(), new Option('Eigen toestel toevoegen…','custom'));
 }
 options();el('unit').value='1';
 function profile(){return Object.fromEntries(Object.keys(keys).map(k=>[k,number(k)]))}
@@ -96,10 +120,10 @@ function result(a,b=''){el('answer').textContent=a;el('explain').textContent=b}
 function render(){const own=el('unit').value==='custom',m=own?profile():models[+el('unit').value];el('custom').hidden=!own;el('source').hidden=!m.source;if(m.source)el('source').href=m.source;
 showPair(m);
 const idx=el('direction').selectedIndex, multi=m.ports&&idx===0;
-el('runs').hidden=!multi; el('amountBox').hidden=!!multi;
+el('runs').hidden=!multi; el('amountBox').hidden=!!multi || !!m.catalogOnly;
 for(let i=1;i<=3;i++)el('portBox'+i).hidden=i>(m.ports||0);
-el('amountLabel').textContent=['Leidinglengte enkele reis (m)','Totale vulling incl. fabrieksvulling (kg)','Extra boven de fabrieksvulling (kg)'][idx];
-el('direction').parentElement.parentElement.hidden=!!m.catalogOnly;
+el('amountLabel').textContent=['Leidinglengte, enkele reis (m)','Totale vulling incl. fabrieksvulling (kg)','Extra boven de fabrieksvulling (kg)'][idx];
+el('directionBox').hidden=!!m.catalogOnly;
 if(m.catalogOnly){
   el('spec').textContent=m.known;
   return result('Vulhoeveelheid niet bepaald.','De voorgevulde leidinglengte is voor deze buitenunit nog niet bevestigd.');
@@ -114,9 +138,10 @@ if(multi){
   if(values.some(v=>!Number.isFinite(v)||v<=0||v>25))return result('Controleer elke leidinglengte.','Elke ingevulde leiding moet langer zijn dan 0 m en mag maximaal 25 m zijn.');
   n=values.reduce((sum,v)=>sum+v,0);
 }
+if(!multi&&!el('amount').value.trim())return result(idx===0?'Vul de leidinglengte in.':'Vul de hoeveelheid in kg in.');
 if(!Number.isFinite(n))return result('Vul een geldige waarde in.');
 if(idx===0){if(n<=0||n<m.min||n>m.max)return result('Lengte buiten het toegelaten bereik.', 'Controleer de leidinglengte en het gekozen model.');
-const raw=Math.max(0,n-m.base)*m.rate,g=m.step?Math.round(raw/m.step+1e-10)*m.step:raw;return result(fmt(g)+' g extra',(multi?fmt(n)+' m totale leiding. ':'')+fmt(m.kg)+' kg fabriek + '+fmt(g/1000,5)+' kg extra = '+fmt(m.kg+g/1000,5)+' kg totale vulling.'+(m.step?' Afronding op '+fmt(m.step)+' g.':''))}
+const raw=Math.max(0,n-m.base)*m.rate,g=m.step?Math.round(raw/m.step+1e-10)*m.step:raw;return result(fmt(g)+' g extra',(multi?fmt(n)+' m totale leiding. ':'')+fmt(m.kg+g/1000,5)+' kg in totaal.')}
 const g=(idx===1?n-m.kg:n)*1000;if(g< -1e-8)return result('Onder de fabrieksvulling.','Hieruit volgt geen toegelaten leidinglengte.');
 const round=g=>m.step?Math.round(g/m.step+1e-10)*m.step:g;
 if(g>round((m.max-m.base)*m.rate)+1e-7)return result('Hoeveelheid boven het modelbereik.');
@@ -126,9 +151,10 @@ const length=Math.min(m.max,m.base+g/m.rate);result((m.step?'Circa ':'')+fmt(len
 el('save').onclick=()=>{const m={...profile(),name:el('nameplate').value.trim()};if(!valid(m)||!m.name){el('status').textContent='Vul alle waarden en het modelnummer in.';return}try{localStorage.setItem('koel-profielen-v1',JSON.stringify([...saved,m]));saved.push(m);models.push(m);options();el('unit').value=String(models.length-1);render()}catch{el('status').textContent='Deze browser kan het toestel niet bewaren. Je kunt er wel mee rekenen.'}};
 function electricity(){const t=el('target').selectedIndex,three=el('phase').selectedIndex===1,f=number('pf'),v=number('volts'),p=number('pwr'),a=number('amps'),k=(three?Math.sqrt(3):1)*f;
 el('vLabel').hidden=t===2;el('pLabel').hidden=t===1;el('iLabel').hidden=t===0;el('voltsLabel').textContent=three?'Spanning tussen fasen (V)':'Spanning (V)';
-const vals=[[p,v],[v,a],[p,a]][t];if(!(f>0&&f<=1&&vals.every(x=>Number.isFinite(x)&&x>0))){el('eres').textContent='Controleer de invoer.';el('formula').textContent='Gebruik positieve waarden en een arbeidsfactor tot en met 1.';return}
+el('settings').textContent=(three?'Driefasig':'Eenfasig')+' · arbeidsfactor '+(Number.isFinite(f)?fmt(f):'—');
+const vals=[[p,v],[v,a],[p,a]][t];if(!(f>0&&f<=1&&vals.every(x=>Number.isFinite(x)&&x>0))){el('eres').textContent='Controleer de invoer.';el('settings').textContent='Gebruik positieve waarden en een arbeidsfactor tot en met 1.';el('formula').textContent='Gebruik positieve waarden en een arbeidsfactor tot en met 1.';return}
 el('eres').textContent=fmt([p/(v*k),v*a*k,p/(a*k)][t],2)+' '+['A','W','V'][t]+(three&&t===0?' per fase':'');const h=three?'√3 × ':'';el('formula').textContent=['I = P / ('+h+'U × PF)','P = '+h+'U × I × PF','U = P / ('+h+'I × PF)'][t]}
-el('brand').oninput=()=>{options();render()};el('cool').oninput=render;el('direction').onchange=()=>{el('amount').value='';render()};el('electric').oninput=electricity;
+el('cool').oninput=render;el('direction').onchange=()=>{el('amount').value='';render()};el('electric').oninput=electricity;
 function tab(e){el('cool').hidden=e;el('electric').hidden=!e;el('coolTab').setAttribute('aria-pressed',String(!e));el('elecTab').setAttribute('aria-pressed',String(e))}
 el('coolTab').onclick=()=>tab(false);el('elecTab').onclick=()=>tab(true);render();electricity();
 </script></html>
